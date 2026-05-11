@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pure Blue Fish | מוסר פרימיום טרי</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ==== Official PBF Palette (from image) ==== */
+  :root {
+    --pbf-teal:       #18b9ab; /* Top Left */
+    --pbf-navy:       #023653; /* Top Middle */
+    --pbf-pink:       #f5d0d1; /* Top Right */
+    --pbf-gold:       #fed300; /* Bottom Left */
+    --pbf-light-blue: #a0dbe7; /* Bottom Middle */
+    --pbf-blue:       #00679b; /* Bottom Right */
+    
+    /* Supporting neutral tones */
+    --bg-light:       #F8FAFB; 
+    --pbf-gray:       #D9D9D9;
+    --text-dark:      #011b29; /* Darker text derived from your navy */
+    --text-mid:       #5A6F74; 
+    --white:          #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ==== Floating Minimalist Header ==== */
+  .site-header {
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-logo {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-contact {
+    color: var(--white);
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    transition: all 0.3s;
+  }
+  .header-contact:hover {
+    background: var(--white);
+    color: var(--pbf-navy);
+  }
+
+  /* ==== Asymmetrical Editorial Hero ==== */
+  .hero {
+    background: var(--pbf-navy);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    padding-top: 5rem;
+  }
+  /* Typography watermark */
+  .hero::after {
+    content: 'PBF';
+    position: absolute;
+    bottom: -5vh;
+    right: -2vw;
+    font-size: 35vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-content {
+    padding: 5rem 10%;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-visual {
+    height: 100%;
+    width: 100%;
+    background-image: url('https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&q=80'); 
+    background-size: cover;
+    background-position: center left;
+    position: relative;
+    border-radius: 0 0 60px 0;
+  }
+  /* Gradient overlay to blend image seamlessly into the navy */
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, var(--pbf-navy));
+  }
+
+  .hero-badge {
+    background: rgba(24, 185, 171, 0.15); /* Using the teal with opacity */
+    color: var(--pbf-teal);
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(24, 185, 171, 0.3);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .highlight {
+    color: var(--pbf-teal);
+    text-decoration: none;
+  }
+  .hero-sub {
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 450px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    background: var(--pbf-gold);
+    color: var(--pbf-navy);
+    padding: 1.2rem 2.5rem;
+    border-radius: 100px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hero-cta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(254, 211, 0, 0.25);
+  }
+
+  /* ==== Floating Stats Banner ==== */
+  .stats-container {
+    max-width: 1200px;
+    margin: -80px auto 0;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(2, 54, 83, 0.08); /* Using navy for shadow */
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    overflow: hidden;
+  }
+  .stat-item {
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: var(--pbf-gray);
+  }
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--pbf-navy);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-label {
+    font-size: 1rem;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  /* ==== General Typography Elements ==== */
+  .section-wrapper { padding: 8rem 5%; max-width: 1400px; margin: 0 auto; }
+  
+  .section-eyebrow {
+    color: var(--pbf-teal);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 2px;
+    background: var(--pbf-teal);
+  }
+  .section-title {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: var(--pbf-navy);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+
+  /* ==== Bento Box Grid (Why Section) ==== */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .bento-card {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border: 1px solid rgba(217, 217, 217, 0.4);
+    transition: transform 0.4s;
+  }
+  .bento-card:hover { transform: translateY(-5px); }
+  
+  .bento-card.large {
+    grid-column: span 2;
+    background: var(--pbf-light-blue); /* Utilizing the #a0dbe7 */
+    border: none;
+  }
+  .bento-card.dark {
+    background: var(--pbf-blue); /* Utilizing the #00679b */
+    color: var(--white);
+    border: none;
+  }
+  .bento-icon {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: var(--white);
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+  .bento-card.large .bento-icon { color: var(--pbf-navy); }
+  .bento-card.dark .bento-icon { background: rgba(255,255,255,0.1); color: var(--white); box-shadow: none; }
+  
+  .bento-card h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; color: inherit; }
+  .bento-card.large h3 { font-size: 2rem; color: var(--pbf-navy); }
+  .bento-card p { font-size: 1rem; opacity: 0.8; max-width: 90%; }
+  .bento-card.large p { color: var(--text-dark); font-size: 1.1rem; }
+
+  /* ==== Quality Grid ==== */
+  .quality-section {
+    background: var(--white);
+    border-radius: 60px;
+    padding: 8rem 5%;
+    margin: 2rem 5%;
+    box-shadow: 0 20px 50px rgba(2, 54, 83, 0.05);
+  }
+  .quality-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .q-item { border-right: 1px solid var(--pbf-gray); padding-right: 2rem; }
+  .q-item:first-child { border-right: none; padding-right: 0; }
+  .q-item h4 { font-size: 1.3rem; font-weight: 900; color: var(--pbf-navy); margin-bottom: 0.5rem; }
+  .q-item p { color: var(--text-mid); font-size: 0.95rem; }
+  
+  /* ==== Timeline Comparison ==== */
+  .timeline-container {
+    display: flex;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .time-card {
+    flex: 1;
+    padding: 4rem;
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .time-card.ours {
+    background: var(--pbf-navy); /* Solid #023653 background */
+    color: var(--white);
+  }
+  .time-card.theirs {
+    background: transparent;
+    border: 2px dashed var(--pbf-gray);
+    color: var(--text-mid);
+  }
+  .time-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; }
+  .time-card.ours h3 { color: var(--pbf-teal); }
+  .time-number { font-size: 6rem; font-weight: 900; line-height: 1; margin-bottom: 1rem; }
+  .time-card.ours .time-number { color: var(--white); }
+  .time-card.theirs .time-number { color: var(--pbf-gray); }
+
+  /* ==== Bottom CTA ==== */
+  .cta-section {
+    background: var(--pbf-blue); /* #00679b background */
+    text-align: center;
+    padding: 8rem 5%;
+    color: var(--white);
+    margin-top: 5rem;
+  }
+  .cta-section h2 { font-size: 4rem; font-weight: 900; margin-bottom: 2rem; }
+  .cta-section p { font-size: 1.25rem; max-width: 600px; margin: 0 auto 3rem; opacity: 0.8; }
+  
+  .btn-group { display: flex; justify-content: center; gap: 1rem; }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.4);
+    color: var(--white);
+    padding: 1.2rem 2.5rem;
+    border-radius: 100px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* ==== Footer ==== */
+  footer {
+    background: var(--pbf-navy);
+    color: var(--white);
+    padding: 4rem 5%;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 8rem; }
+    .hero-content { padding: 2rem 5%; }
+    .hero-visual { display: none; }
+    .stats-container { grid-template-columns: repeat(2, 1fr); margin: -40px 5% 0; }
+    .stat-item:nth-child(even)::after { display: none; }
+    .stat-item:nth-child(1)::before, .stat-item:nth-child(2)::before {
+      content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 1px; background: var(--pbf-gray);
+    }
+    .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .bento-card.large { grid-column: span 1; }
+    .quality-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+    .q-item { border-right: none; padding-right: 0; }
+    .timeline-container { flex-direction: column; }
+  }
+
+  /* Reveal Animations */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#" class="brand-logo">Pure Blue Fish</a>
+  <a href="tel:+97243028872" class="header-contact">04-3028872</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span style="display:block;width:8px;height:8px;background:var(--pbf-teal);border-radius:50%;box-shadow: 0 0 10px var(--pbf-teal);"></span> קבוצות רכישה פעילות</div>
+    <h1 class="reveal">מוסר פרימיום PBF <br><span class="highlight">טרי</span> מהחווה.</h1>
+    <p class="hero-sub reveal">גידול פרימיום בחווה חכמה בבנימינה. ללא ייבוא, ללא מתווכים, ללא פשרות על טריות. ישירות מהמגדל לצלחת - תוך שעות.</p>
+    <a href="#join" class="hero-cta reveal">הצטרפו לקבוצת הרכישה &#8592;</a>
+  </div>
+  <div class="hero-visual"></div>
+</section>
+
+<div class="stats-container reveal">
+  <div class="stat-item">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">גידול מקומי בישראל</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">&le;12</div>
+    <div class="stat-label">שעות מהמים לצלחת</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">0</div>
+    <div class="stat-label">תלות בייבוא חיצוני</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">365</div>
+    <div class="stat-label">ימים של זמינות שוטפת</div>
+  </div>
+</div>
+
+<section class="section-wrapper" style="padding-top: 10rem;">
+  <div class="reveal">
+    <span class="section-eyebrow">למה אנחנו</span>
+    <h2 class="section-title">טריות וטעם שאין להם תחרות.</h2>
+  </div>
+
+  <div class="bento-grid">
+    <div class="bento-card large reveal">
+      <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--pbf-teal)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <h3>ים מלאכותי</h3>
+      <p>סביבה ימית עצמאית לחלוטין בלב שדות בנימינה. הגידול נעשה בסביבה סטרילית ומבוקרת, ללא כל חשיפה לזיהומי הים.</p>
+    </div>
+    
+    <div class="bento-card dark reveal">
+      <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h3>לפי הזמנה</h3>
+      <p>הדג יוצא מהמים אך ורק לאחר ביצוע ההזמנה. ללא הקפאה, ללא שמירה במקרר.</p>
+    </div>
+
+    <div class="bento-card reveal">
+      <div class="bento-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--pbf-teal)" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+      <h3>מרקם קולינרי</h3>
+      <p>אידיאלי לתנור, בישול וגם כדג נא (סשימי). שפים מובילים בארץ כבר בחרו בנו.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quality-section reveal">
+  <span class="section-eyebrow">איכות ובטיחות</span>
+  <h2 class="section-title">איכות שלא מתפשרים עליה</h2>
+  
+  <div class="quality-grid">
+    <div class="q-item">
+      <h4>בדיקות מעבדה</h4>
+      <p>ניטור רציף וקפדני של איכות המים לאורך כל שלבי הגידול בחווה.</p>
+    </div>
+    <div class="q-item">
+      <h4>בקרה שוטפת</h4>
+      <p>בדיקות ווטרינריות שבועיות מחמירות ובדיקות איכות תקופתיות לבשר הדג.</p>
+    </div>
+    <div class="q-item">
+      <h4>כשרות</h4>
+      <p>מגודל ונארז תחת השגחה מלאה של רבנות חוף כרמל.</p>
+    </div>
+    <div class="q-item">
+      <h4>אמון השפים</h4>
+      <p>מסעדות מובילות עובדות איתנו ישירות מהחווה בזכות הטריות הייחודית.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-wrapper">
+  <div class="reveal">
+    <span class="section-eyebrow">הדרך לצלחת</span>
+    <h2 class="section-title">הזמן עושה את ההבדל</h2>
+  </div>
+
+  <div class="timeline-container">
+    <div class="time-card ours reveal">
+      <h3>Pure Blue Fish</h3>
+      <div class="time-number">&le;12<span style="font-size:2rem">שעות</span></div>
+      <p style="font-size:1.2rem; font-weight:700; margin-bottom:1rem;">יוצא ומגיע באותו יום</p>
+      <p style="opacity:0.8;">הדג יוצא מהמים בבוקר, נארז על קרח טרי, ומגיע אליכם למטבח עוד לפני ארוחת הערב.</p>
+    </div>
+    
+    <div class="time-card theirs reveal">
+      <h3>דג מיובא</h3>
+      <div class="time-number">3-4<span style="font-size:2rem">ימים</span></div>
+      <p style="font-size:1.2rem; font-weight:700; margin-bottom:1rem; color:var(--text-dark);">מסע ארוך עד שהוא מגיע</p>
+      <p>קירור במדינת המקור, טיסות, הובלה בינלאומית, שחרור ממכס, מרלו"ג, חנות, ואז אליכם הביתה.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="join">
+  <div class="reveal">
+    <span class="section-eyebrow" style="justify-content:center; color:var(--pbf-light-blue);">להזמנת דגים טריים</span>
+    <h2>מוכנים לטעום?</h2>
+    <p>מוסר פרימיום PBF טרי, גדל בבנימינה, מגיע אליכם דרך קבוצת רכישה באזור — במחיר הוגן וללא פערי תיווך.</p>
+    
+    <div class="btn-group">
+      <a href="https://wa.me/" class="hero-cta">הזמנה בוואטסאפ</a>
+      <a href="tel:+97243028872" class="btn-outline">צרו קשר טלפוני</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:2rem; font-weight:900; margin-bottom:1rem;">PBF</div>
+  <p style="opacity:0.7; font-size:0.9rem;">חוות גידול דגים מתקדמת | בנימינה, ישראל<br>04-3028872 | office@purebluefish.com</p>
+</footer>
+
+<script>
+  // High-performance scroll observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { 
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target); 
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+  
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
